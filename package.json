@@ -1,0 +1,21 @@
+{
+  "name": "dualtester",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Usage, wear, lights and connection of DualSense controllers, in the browser.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test \"tests/*.test.ts\"",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/w3c-web-hid": "^1.0.7",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

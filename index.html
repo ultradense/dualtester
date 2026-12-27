@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <title>dualtester, a test for DualSense controllers</title>
+    <meta name="description" content="See how much a DualSense was used, how worn its sticks are and how it is connected. Free, in the browser, over USB or Bluetooth." />
+    <meta property="og:title" content="dualtester" />
+    <meta property="og:description" content="See how much a DualSense was used and how worn its sticks are. Free, in the browser." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap&text=%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%E2%86%92%C2%B7%C2%B0" />
+    <style>html,body{background:#000}</style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>dualtester needs javascript to talk to the controller.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
