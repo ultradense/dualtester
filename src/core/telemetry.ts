@@ -169,7 +169,7 @@ export function parseUsage(d: DataView, complete: boolean, edge: boolean): Usage
   return u;
 }
 
-/** Rated life from the Alps datasheet for this stick part. */
+/** Rated life of the Alps RKJXV, the part iFixit found in this controller: https://tech.alpsalpine.com/e/products/detail/RKJXV122400R/ */
 export const RATED_CYCLES = 2_000_000;
 export const RATED_CLICKS = 500_000;
 
@@ -187,8 +187,8 @@ export const worstWear = (u: Usage) =>
  * For somebody who plays about 10 hours a week, 250 is half a year, 1,000 two years and 2,500 five.
  */
 export const LEVELS = [0, 25, 250, 1000, 2500];
-/** Hours in which a demanding shooter uses up the rated life of a stick (iFixit's estimate). */
-export const FAST_WEAR_HOURS = 417;
+/** iFixit's estimate of the hours to the rated life, at 80 turns a minute. They measured about 100 in a shooter. */
+export const IFIXIT_HOURS = 417;
 /** At the pace so far: total hours at which the stick reaches its rated life. Null when there is too little to go by. */
 export const hoursToRating = (u: Usage, wear: number) => {
   const h = u.activeTime / 3600;

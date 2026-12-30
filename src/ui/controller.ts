@@ -81,6 +81,7 @@ export class ControllerView {
   private stick: Record<'l' | 'r', SVGElement>;
   private touch: SVGElement[];
   private glow: SVGGElement;
+  private core: SVGElement;
   private leds: SVGElement[];
   private heatSig = '';
   private lightSig = '';
@@ -135,6 +136,7 @@ export class ControllerView {
         <clipPath id="lk${n}"><path d="${CHANNEL}"/></clipPath>
       </defs><path d="${CHANNEL}" style="fill:url(#lg${n})"/><path d="${CORE}" stroke="url(#lc${n})" stroke-width="3.2"/>`));
     g.setAttribute('class', 'light');
+    this.core = g.lastElementChild as SVGElement;
     const bed = frag(`<path class="ln" d="${LIP}"/><path class="bed" d="${CHANNEL}"/>`);
     const L =
       frag(`<g clip-path="url(#lk${n})">${LED_AT.map(([x]) =>
@@ -197,13 +199,15 @@ export class ControllerView {
     if (sig === this.lightSig) return;
     this.lightSig = sig;
     const max = Math.max(...rgb);
-    // full color with less strength looks like a dim LED; dark paint would not
+    // full color with less strength looks like a dim LED; dark paint would not. the strength is part of the paint: animating
+    // the opacity of one piece makes the browser redraw the outlines of the whole drawing, which shows as a flash
+    const a = max ? Math.max(0.12, (max / 255) ** 0.6) : 0;
     this.glow.style.color = max
-      ? `rgb(${rgb.map((v) => Math.round(Math.min(255, (v / max) * 255 + 14))).join()})`
-      : '#000';
-    this.glow.style.opacity = String(max ? Math.max(0.12, (max / 255) ** 0.6) : 0);
+      ? `rgb(${rgb.map((v) => Math.round(Math.min(255, (v / max) * 255 + 14))).join(' ')} / ${a.toFixed(3)})`
+      : 'transparent';
+    this.core.style.strokeOpacity = a.toFixed(3);
     this.leds.forEach((e, i) =>
-        (e.style.opacity = leds & LED_AT[i % 5][1] ? String([1, 0.6, 0.32][level]) : '0'));
+        (e.style.fillOpacity = leds & LED_AT[i % 5][1] ? String([1, 0.6, 0.32][level]) : '0'));
     this.parts.get('mute')!.forEach((e) => {
       e.classList.toggle('lit', mute > 0);
       (e as SVGElement).style.setProperty('--m', String(mute));

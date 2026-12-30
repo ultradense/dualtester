@@ -3,7 +3,7 @@ import { ControllerView } from '../ui/controller.ts';
 import { h, refs, int, hours, duration, pct } from '../ui/dom.ts';
 import { buttonIcon } from '../ui/icons.ts';
 import { livePresses, totalPresses } from '../core/session.ts';
-import { FAST_WEAR_HOURS, hoursToRating, stickWear, usePosition, worstWear } from '../core/telemetry.ts';
+import { IFIXIT_HOURS, hoursToRating, stickWear, usePosition, worstWear } from '../core/telemetry.ts';
 import { EDGE_ONLY, LABEL, type Counter } from '../core/model.ts';
 import { HEAT_CSS, NONE, box, heat as heatColor, hourScale, levelColor, number, put, rest, rows, setBar, wearScale, type Row } from '../ui/kit.ts';
 
@@ -29,14 +29,14 @@ const make: MakePage = (app) => {
       ${box(
         {
           title: 'hours of use',
-          right: '<span class="more" data-r="days"></span>',
+          how: 'hours',
           id: 'hours',
           cls: 'life'
         },
-        '<div class="fig"><b class="big" data-r="hours"></b><strong data-r="name"></strong></div><div data-r="scale"></div>'
+        '<div class="fig"><b class="big" data-r="hours"></b><strong data-r="name"></strong><p data-r="days"></p></div><div data-r="scale"></div>'
       )}
       ${box(
-        { title: 'stick wear', id: 'sticks', cls: 'stk' },
+        { title: 'stick wear', id: 'sticks', how: 'sticks' },
         '<div data-r="wear"></div><div data-r="pace"></div>'
       )}
     </div>
@@ -162,7 +162,7 @@ const make: MakePage = (app) => {
         end = wear !== null && u ? hoursToRating(u, wear) : null;
       ws.set(st ? [stickWear(st.l), stickWear(st.r)] : null, pct);
       F.pace([
-        ['rated limit at this pace',
+        ['100% at this pace',
           wear === null
             ? NONE
             : wear >= 1
@@ -171,7 +171,7 @@ const make: MakePage = (app) => {
             ? `about ${int(Math.round(end / 50) * 50)} h`
             : 'too early to tell'
         ],
-        ['rated limit in heavy shooters', wear === null ? NONE : `about ${FAST_WEAR_HOURS} h`]
+        ['example by ifixit', wear === null ? NONE : `about ${IFIXIT_HOURS} h`]
       ]);
       const src = u?.sources, e = u?.chargeErrors, faults = e ? e.voltage + e.temperature + e.circuit : 0;
       const parts =
@@ -191,9 +191,11 @@ const make: MakePage = (app) => {
         ['average charge', full && u.charges ? duration(u.chargeTime / u.charges) : NONE],
         ['faults', full ? (faults ? int(faults) : 'none') : NONE]
       ]);
+      const links = full ? u.btConnects + u.usbConnects : 0;
       F.conns([
-        ['bluetooth', v(u?.btConnects)],
-        ['usb', v(u?.usbConnects)],
+        ['total connections', full ? int(links) : NONE],
+        ['bluetooth', v(u?.btConnects), full ? u.btConnects / Math.max(1, links) : 0],
+        ['usb', v(u?.usbConnects), full ? u.usbConnects / Math.max(1, links) : 0],
         ['bluetooth timeouts', v(u?.btTimeouts)],
         ['headsets plugged in', full ? int(u.headsets + u.headphones) : NONE],
         ['start-up errors', full ? (u.startErrors ? int(u.startErrors) : 'none') : NONE]

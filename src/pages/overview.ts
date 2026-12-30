@@ -4,7 +4,7 @@ import { h, refs, int, hours, pct, plural } from '../ui/dom.ts';
 import { buttonIcon } from '../ui/icons.ts';
 import { livePresses, totalPresses } from '../core/session.ts';
 import { rangeText } from '../core/battery.ts';
-import { FAST_WEAR_HOURS, firmwareDate, hoursToRating, stickWear, usePosition, worstWear } from '../core/telemetry.ts';
+import { IFIXIT_HOURS, firmwareDate, hoursToRating, stickWear, usePosition, worstWear } from '../core/telemetry.ts';
 import { CHARGE_LABEL, LABEL, ordinal, type Counter } from '../core/model.ts';
 import { batteryNow } from '../ui/sensor.ts';
 import { NONE, box, hourScale, levelColor, number, put, rest, rows, wearScale, type Row } from '../ui/kit.ts';
@@ -24,7 +24,7 @@ const make: MakePage = (app) => {
   const el = number(h(`<div class="page ov">
     <div class="c1">
       ${box(
-        { title: 'hours of use', link: ['view full usage', '#usage'], cls: 'life' },
+        { title: 'hours of use', link: ['view full usage', '#usage'], how: 'hours', cls: 'life' },
         '<div class="fig"><b class="big" data-r="hours"></b><strong data-r="name"></strong><p data-r="note"></p></div><div data-r="scale"></div>'
       )}
       <div class="two">
@@ -33,7 +33,7 @@ const make: MakePage = (app) => {
           '<div class="rw"><span>total presses</span><b data-r="total"></b></div><div data-r="top"></div>'
         )}
         ${box(
-          { title: 'stick wear', link: ['full stick data', '#usage/sticks'] },
+          { title: 'stick wear', link: ['full stick data', '#usage/sticks'], how: 'sticks' },
           '<div data-r="wear"></div><div data-r="pace"></div>'
         )}
       </div>
@@ -121,7 +121,7 @@ const make: MakePage = (app) => {
       ws.set(full && u.sticks ? [stickWear(u.sticks.l), stickWear(u.sticks.r)] : null, pct);
       const wear = full ? worstWear(u) : null, end = wear !== null && u ? hoursToRating(u, wear) : null;
       F.pace([
-        ['rated limit at this pace',
+        ['100% at this pace',
           wear === null
             ? NONE
             : wear >= 1
@@ -130,7 +130,7 @@ const make: MakePage = (app) => {
             ? `about ${int(Math.round(end / 50) * 50)} h`
             : 'too early to tell'
         ],
-        ['rated limit in heavy shooters', wear === null ? NONE : `about ${FAST_WEAR_HOURS} h`]
+        ['example by ifixit', wear === null ? NONE : `about ${IFIXIT_HOURS} h`]
       ]);
       put(r.level, on ? rangeText(s.level, s.charge) : NONE);
       put(r.state, on ? CHARGE_LABEL[s.charge] : NONE);
@@ -149,7 +149,7 @@ const make: MakePage = (app) => {
       const c = (v: number | undefined) => (full ? int(v!) : NONE),
         all = full ? Math.max(1, u.btConnects + u.usbConnects) : 1;
       F.links([
-        ['bluetooth', c(u?.btConnects), full ? u.btConnects / all : 0, 'var(--bt)'],
+        ['bluetooth', c(u?.btConnects), full ? u.btConnects / all : 0, 'var(--bt-bar)'],
         ['usb', c(u?.usbConnects), full ? u.usbConnects / all : 0, 'var(--usb)'],
         ['bluetooth timeouts', c(u?.btTimeouts)],
         ['headsets plugged in', full ? int(u.headsets + u.headphones) : NONE],

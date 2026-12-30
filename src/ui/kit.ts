@@ -5,6 +5,7 @@ import { privacy } from './controls.ts';
 import { LEVELS } from '../core/telemetry.ts';
 import { emptyInput } from '../core/model.ts';
 import type { ControllerView } from './controller.ts';
+import type { Topic } from './how.ts';
 
 export const NONE = '--';
 
@@ -70,11 +71,15 @@ export interface BoxOptions {
   title: string;
   link?: [string, string];
   right?: string;
+  /** adds the link to the window that explains the number */
+  how?: Topic;
   id?: string;
   cls?: string
 }
-export const box = (o: BoxOptions, body: string) => `<section class="bx ${o.cls ?? ''}"${o.id ? ` id="${o.id}"` : ''}><h2>${o.title}</h2>${o.link
-  ? `<a class="more" href="${o.link[1]}">${o.link[0]} <i>→</i></a>`
+export const box = (o: BoxOptions, body: string) => `<section class="bx ${o.cls ?? ''}"${o.id ? ` id="${o.id}"` : ''}><h2>${o.title}</h2>${o.how || o.link
+  ? `<div class="more">${o.how
+    ? `<button type="button" class="ask" data-how="${o.how}">how it is calculated</button>`
+    : ''}${o.link ? `<a href="${o.link[1]}">${o.link[0]} <i>→</i></a>` : ''}</div>`
   : o.right ?? ''}${body}</section>`;
 /** Numbers the boxes in reading order, for the animation. */
 export function number(el: HTMLElement) {
@@ -129,7 +134,7 @@ export const setBar = (e: HTMLElement, v: number) => {
 };
 
 /** Hours of use on five steps, with a marker that carries the number. */
-const NAMES = ['like new', 'light', 'normal', 'heavy', 'very heavy'];
+export const NAMES = ['like new', 'light', 'normal', 'heavy', 'very heavy'];
 /** each step has its own calm color, used for the bar, the marker and the word next to the number */
 export const levelColor = (at: number | null) =>
   (at === null ? '' : `var(--l${Math.min(4, Math.floor(at))})`);

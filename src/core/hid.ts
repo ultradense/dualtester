@@ -90,7 +90,7 @@ export class DualSense extends Emitter {
     this.emit('state');
   }
 
-  // ───────── open / close ─────────
+  // open and close
 
   async open(dev: HIDDevice) {
     const gen = ++this.gen;
@@ -176,7 +176,7 @@ export class DualSense extends Emitter {
     this.changed();
   }
 
-  // ───────── output ─────────
+  // output
 
   set(patch: Partial<Output>) {
     Object.assign(this.out, patch);
@@ -270,7 +270,7 @@ export class DualSense extends Emitter {
     return s;
   }
 
-  // ───────── reading the controller's memory ─────────
+  // reading the controller's memory
 
   private async feature(id: number): Promise<Uint8Array> {
     const dev = this.device;
@@ -412,7 +412,7 @@ export class DualSense extends Emitter {
     };
   }
 
-  // ───────── input ─────────
+  // input
 
   private onReport = (e: HIDInputReportEvent) => {
     const dv = e.data, now = performance.now();

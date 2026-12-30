@@ -13,6 +13,7 @@
   --warn: #cfa75f;
   --bad: #d8746a;
   --bt: #7f9fd8;
+  --bt-bar: color-mix(in srgb, var(--bt) 50%, #141414);
   --usb: #8a8a8a;
 
   /* steps of the hours scale, from like new to very heavy */
@@ -476,13 +477,14 @@ kbd {
   stroke-linecap: round;
 }
 
-.off .gate .pic:not(:hover) .light {
+.off .gate .pic:not(:hover) .light path {
   animation: pair .9s steps(1) infinite;
 }
 
 @keyframes pair {
   50% {
-    opacity: .1;
+    fill-opacity: .1;
+    stroke-opacity: .1;
   }
 }
 
@@ -490,6 +492,149 @@ kbd {
   width: 620px;
   margin-left: -310px;
   top: 120px;
+}
+
+/* how a number is calculated: the same card as the one for connecting */
+.how {
+  margin: auto;
+  width: 780px;
+  max-width: calc(100% - 28px);
+  max-height: calc(100% - 28px);
+  padding: 26px 26px 20px;
+  background: #101010;
+  color: #a8a8a8;
+  border: 1px solid #4a4a4a;
+  border-radius: 3px;
+  overflow-y: auto;
+  animation: in .14s;
+}
+
+.how::backdrop {
+  background: rgb(0 0 0 / .72);
+}
+
+.how h2 {
+  font-size: 17px;
+  line-height: 24px;
+  color: #f0f0f0;
+}
+
+.how h2:focus {
+  outline: 0;
+}
+
+.how h3 {
+  margin-bottom: 10px;
+}
+
+.how .ways > div:first-child h3 {
+  color: #e0e0e0;
+}
+
+.tb .on span,
+.tb .on b {
+  color: var(--l);
+}
+
+.how .sum {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #2c2c2c;
+}
+
+.how .note {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background: #181818;
+  border-left: 2px solid var(--l3);
+}
+
+.note h3 {
+  font-size: 14px;
+  font-weight: 400;
+  color: #f0f0f0;
+}
+
+.how .note h3 {
+  margin-bottom: 4px;
+}
+
+.note p + p {
+  margin-top: 6px;
+}
+
+.how .src {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #2c2c2c;
+}
+
+.src h3 {
+  font-size: 13px;
+  font-weight: 400;
+  color: #e0e0e0;
+  margin-bottom: 4px;
+}
+
+.src dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 1px 18px;
+  font-size: 12px;
+  line-height: 19px;
+}
+
+.src dt {
+  color: #8c8c8c;
+}
+
+.src a {
+  color: #cfcfcf;
+  text-decoration: underline;
+  text-decoration-color: #666;
+  text-underline-offset: 3px;
+}
+
+.src a:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+
+.how table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.how th {
+  color: var(--mu);
+  text-align: right;
+}
+
+.how th:first-child {
+  text-align: left;
+}
+
+.how td {
+  color: var(--hi);
+  text-align: right;
+  padding: 2px 0;
+}
+
+.how td em {
+  display: block;
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.how tr:nth-last-child(2) > * {
+  padding-bottom: 6px;
+}
+
+.how tr.sum > * {
+  border-top: 1px solid #2c2c2c;
+  padding-top: 6px;
+  color: #f0f0f0;
 }
 
 /* opening: the bar on top, then the boxes one after the other, then the panel */
@@ -553,25 +698,42 @@ kbd {
   white-space: nowrap;
 }
 
-a.more,
 button.more,
-.more button {
+.more button,
+.more a {
   color: var(--mu);
   transition: color .12s;
 }
 
-a.more i {
+/* two links on one line, with the line of the box showing between them */
+.more:has(> .ask + a) {
+  background: none;
+  padding: 0;
+}
+
+.ask + a,
+.more:has(> a) > .ask {
+  padding: 0 6px;
+  background: linear-gradient(#000 11px, var(--card) 11px);
+}
+
+.ask + a {
+  display: inline-block;
+  margin-left: 14px;
+}
+
+.more a i {
   display: inline-block;
   transition: transform .15s var(--ease);
 }
 
-a.more:hover,
 button.more:hover:not(:disabled),
-.more button:hover {
+.more button:hover,
+.more a:hover {
   color: #fff;
 }
 
-a.more:hover i {
+.more a:hover i {
   transform: translateX(3px);
 }
 
@@ -780,13 +942,13 @@ button.more:disabled {
   grid-template-columns: 48px minmax(0, 1fr);
   gap: 10px;
   align-items: end;
-  height: 40px;
+  height: 44px;
 }
 
 .ws-r span {
   color: var(--mu);
   line-height: 12px;
-  padding-bottom: 1px;
+  padding-bottom: 2px;
 }
 
 .ws-b {
@@ -801,7 +963,7 @@ button.more:disabled {
 }
 
 .ws-b i {
-  height: 10px;
+  height: 13px;
   background: linear-gradient(var(--l), var(--l)) 0 / calc(var(--p, 0) * 100%) 100% no-repeat color-mix(in srgb, var(--l) 24%, #141414);
   transition: background-size .5s var(--ease);
 }
@@ -810,7 +972,7 @@ button.more:disabled {
   position: absolute;
   left: calc(var(--at, 0) * 100%);
   top: -22px;
-  height: 34px;
+  height: 37px;
   border-left: 3px solid var(--now);
   margin-left: -1px;
   box-shadow: 0 0 0 2px var(--card);
@@ -862,14 +1024,14 @@ button.more:disabled {
 }
 
 .wide {
-  --cols: 88px minmax(0, 1fr) 118px 104px 58px;
+  --cols: 88px minmax(0, 1fr) 116px 102px 48px;
   position: relative;
 }
 
 .wide .ws-r,
 .ws-h {
   grid-template-columns: var(--cols);
-  gap: 14px;
+  gap: 12px;
 }
 
 .ws-h {
@@ -890,11 +1052,11 @@ button.more:disabled {
   color: var(--hi);
   text-align: right;
   line-height: 12px;
-  padding-bottom: 1px;
+  padding-bottom: 2px;
 }
 
 .wide .ws-a {
-  margin: 4px 322px 3px 102px;
+  margin: 5px 302px 5px 100px;
 }
 
 /* battery */
@@ -927,7 +1089,7 @@ button.more:disabled {
 /* overview, usage */
 .ov {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 430px;
+  grid-template-columns: minmax(0, 1fr) 410px;
   gap: 14px;
 }
 
@@ -939,6 +1101,13 @@ button.more:disabled {
   gap: 22px;
 }
 
+/* the sticks get a little more of the line */
+@media (min-width: 1100px) {
+  .ov .c1 .two {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.17fr);
+  }
+}
+
 .ov .c1 .two .bx {
   --lw: 92px;
 }
@@ -948,7 +1117,7 @@ button.more:disabled {
 }
 
 .ov [data-r="top"] .rw {
-  height: 24px;
+  height: 28px;
   align-items: center;
 }
 
@@ -982,12 +1151,12 @@ span:has(> .ico) {
 }
 
 .us > .two {
-  grid-template-columns: 1fr 1.12fr;
+  grid-template-columns: 1fr 1.27fr;
 }
 
 .us .life {
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: 138px minmax(0, 1fr);
+  gap: 18px;
 }
 
 .us .big {
@@ -1089,6 +1258,11 @@ span:has(> .ico) {
 .us .col:nth-child(2) {
   --lw: 152px;
   --vw: 34px;
+}
+
+.us .col:nth-child(3) {
+  --lw: 142px;
+  --vw: 46px;
 }
 
 /* lights */
@@ -1567,21 +1741,25 @@ span:has(> .ico) {
   fill: #1a1a1a;
 }
 
-.ds .light {
-  transition: opacity .5s;
+/* only paint is animated inside the drawing, never opacity or filter: those would make every outline flash */
+.ds .leds ellipse {
+  transition: fill-opacity .3s;
 }
 
-.ds .leds ellipse {
-  transition: opacity .3s;
+.boot .ds .light path {
+  animation: lit .6s;
+}
+
+@keyframes lit {
+  from {
+    fill-opacity: 0;
+    stroke-opacity: 0;
+  }
 }
 
 .ds .light path,
 .ds .leds {
   pointer-events: none;
-}
-
-.li .ds .light {
-  transition: opacity .1s;
 }
 
 .ds [data-p="mute"].lit {
@@ -1596,12 +1774,12 @@ span:has(> .ico) {
 
 .ds .finger {
   fill: #fff;
-  opacity: 0;
-  transition: opacity .15s;
+  fill-opacity: 0;
+  transition: fill-opacity .15s;
 }
 
 .ds .finger.on {
-  opacity: 1;
+  fill-opacity: 1;
 }
 
 .ds.heat .btn:not(.on).ln:not([data-p="touchpad"]),
@@ -1747,18 +1925,16 @@ span:has(> .ico) {
 }
 
 .wait .ds .light {
-  opacity: 1 !important;
-  color: #3a3a3a !important;
   animation: breathe .7s ease-in-out infinite alternate;
 }
 
 @keyframes breathe {
   from {
-    filter: brightness(.6);
+    color: #232323;
   }
 
   to {
-    filter: brightness(2.2);
+    color: #808080;
   }
 }
 
@@ -1792,6 +1968,11 @@ span:has(> .ico) {
 @media (max-width: 1099px) {
   .life .fig {
     min-height: 0;
+  }
+
+  /* no room for two links there; the usage page has it */
+  .ov .ask {
+    display: none;
   }
 
   .gate,
@@ -1939,7 +2120,6 @@ span:has(> .ico) {
     min-height: 70px;
   }
 
-  #hours .more,
   #raw [data-r="rawid"] {
     display: none;
   }
@@ -2067,6 +2247,14 @@ span:has(> .ico) {
 
 /* phones: both sticks first, then their numbers one below the other */
 @media (max-width: 699px) {
+  .src dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .src dd {
+    margin-bottom: 6px;
+  }
+
   .wide {
     display: grid;
     grid-template-columns: 88px minmax(0, 1fr);

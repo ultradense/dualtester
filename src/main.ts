@@ -7,6 +7,7 @@ import { rangeText } from './core/battery.ts';
 import { h, refs, duration, int, toast } from './ui/dom.ts';
 import type { App, MakePage, Page } from './app.ts';
 import { NONE, quietly, rows, settle } from './ui/kit.ts';
+import { closeHow, explain, type Topic } from './ui/how.ts';
 import overview from './pages/overview.ts';
 import usage from './pages/usage.ts';
 import lights from './pages/lights.ts';
@@ -68,13 +69,14 @@ document.getElementById('app')!.append(shell);
   r.pusb.append(b.el);
 }
 
-// ───────── pages ─────────
+// pages
 const made = new Map<string, Page>();
 let current: Page | null = null, currentId = '';
 const isOn = () => conn.phase === 'on';
 function route() {
   const [want, part] = location.hash.slice(1).split('/'), id = Object.hasOwn(PAGES, want) ? want : 'overview';
   if (id !== currentId) {
+    closeHow();
     current?.hide?.();
     let page = made.get(id);
     if (!page) {
@@ -107,8 +109,12 @@ function route() {
   }
 }
 addEventListener('hashchange', route);
+r.main.addEventListener('click', (e) => {
+  const b = (e.target as Element).closest<HTMLElement>('[data-how]');
+  if (b) explain(b.dataset.how as Topic, ds, shell);
+});
 
-// ───────── connection: the button on top connects, and becomes the menu ─────────
+// connection: the button on top connects, and becomes the menu
 let wasOn = false, booting = 0, started = false, ways = false;
 function status() {
   const p = conn.phase,
@@ -178,6 +184,7 @@ conn.onchange = () => {
     wasOn = on;
     if (on) current?.show?.(); else {
       open(false);
+      closeHow();
       shell.classList.remove('boot');
       current?.hide?.();
     }
@@ -264,7 +271,7 @@ function leaveDemo() {
   } catch { /* private mode */ }
 }
 
-// ───────── one refresh for everything on screen, stopped while the tab is hidden ─────────
+// one refresh for everything on screen, stopped while the tab is hidden
 let lastSay = 0;
 let running = false;
 /** Nothing runs without a controller. */
