@@ -9,10 +9,11 @@ import { HEAT_CSS, NONE, box, heat as heatColor, hourScale, levelColor, number, 
 
 /** what each step of the hours scale is called, and what it means */
 export const SAY: [string, string][] = [
-  ['like new', 'barely used so far'],
-  ['light use', 'little use for a controller that was played'],
-  ['normal use', 'played regularly, with plenty of life left'],
-  ['heavy use', 'played a lot, check the sticks before you buy it'], ['very heavy use', 'years of play'],
+  ['like new', 'barely used'],
+  ['light use', 'used a little'],
+  ['normal use', 'used a fair amount'],
+  ['heavy use', 'sticks may be worn'],
+  ['very heavy use', 'sticks are likely worn'],
 ];
 const ORDER: Counter[] = ['cross', 'circle', 'square', 'triangle', 'up', 'down', 'left', 'right', 'l1', 'r1', 'l2', 'r2',
   'l3', 'r3', 'touchpad', 'touch', 'options', 'create', 'ps', 'mute', 'fnL', 'fnR', 'backL',
